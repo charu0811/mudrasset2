@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Mundra Asset | Creating Assets for Your Future</title>
+    <meta name="description" content="Learn about Mundra Asset - A trusted partner in financial and tax planning services since 2006.">
+    
+    <!-- Google Fonts - Clean Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Dark Theme with Vibrant Green */
+        :root {
+            /* Primary Colors - Vibrant Green Palette */
+            --color-primary: #5FD068;
+            --color-primary-dark: #3FB849;
+            --color-primary-light: #7FDC87;
+            --color-accent: #5FD068;
+            --color-accent-light: #7FDC87;
+            --color-accent-dark: #3FB849;
+
+            /* Dark Theme Backgrounds */
+            --color-bg-dark: #0F1419;
+            --color-bg-darker: #080A0F;
+            --color-bg-card: #1E2433;
+            --color-bg-card-hover: #2A3142;
+            --color-bg-light: #1A1F2E;
+
+            /* Text Colors - Light on Dark */
+            --color-text-primary: #E8EAF0;
+            --color-text-secondary: #B8BCCA;
+            --color-text-muted: #8B92A8;
+            --color-text-accent: #5FD068;
+
+            /* Gradients - Vibrant Green */
+            --gradient-primary: linear-gradient(135deg, #5FD068 0%, #7FDC87 100%);
+            --gradient-hover: linear-gradient(135deg, #7FDC87 0%, #5FD068 100%);
+            
+            /* Typography - Clean Modern Fonts */
+            --font-heading: 'Outfit', -apple-system, system-ui, sans-serif;
+            --font-body: 'Inter', -apple-system, system-ui, sans-serif;
+            --font-size-base: 16px;
+            --line-height-base: 1.7;
+            
+            /* Spacing */
+            --spacing-xs: 8px;
+            --spacing-sm: 16px;
+            --spacing-md: 24px;
+            --spacing-lg: 48px;
+            --spacing-xl: 64px;
+            --spacing-xxl: 96px;
+            
+            /* Borders & Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            
+            /* Transitions */
+            --transition-base: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            font-size: var(--font-size-base);
+            line-height: var(--line-height-base);
+            font-weight: 400;
+            color: var(--color-text-primary);
+            background-color: var(--color-bg-dark);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Typography - Clean & Modern */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-text-primary);
+            letter-spacing: -0.02em;
+        }
+        
+        h1 {
+            font-size: clamp(36px, 6vw, 72px);
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+        
+        h2 {
+            font-size: clamp(32px, 5vw, 56px);
+            line-height: 1.15;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        h3 {
+            font-size: clamp(24px, 4vw, 40px);
+            line-height: 1.3;
+            font-weight: 700;
+        }
+        
+        p {
+            margin-bottom: var(--spacing-md);
+            color: var(--color-text-secondary);
+        }
+        
+        a {
+            color: var(--color-primary-gold);
+            text-decoration: none;
+            transition: var(--transition-base);
+        }
+        
+        a:hover {
+            color: var(--color-secondary-gold);
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+        
+        /* Section */
+        .section {
+            padding: var(--spacing-xl) 0;
+        }
+        
+        /* Gradient Text - Elegant Gold Effect */
+        .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            filter: brightness(1.1);
+            display: inline-block;
+        }
+
+        /* Header Navigation - Dark Theme */
+        .header {
+            background: rgba(15, 20, 25, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(201, 169, 98, 0.15);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition-base);
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-md) var(--spacing-lg);
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-lg);
+        }
+
+        .nav a {
+            color: var(--color-text-primary);
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: var(--transition-base);
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Dropdown Menu Styles */
+        .dropdown {position: relative;}
+        .dropdown-menu {
+            position: absolute; top: 100%; left: 0; min-width: 250px;
+            background: var(--color-bg-card); border: 1px solid rgba(95, 208, 104, 0.2);
+            border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            opacity: 0; visibility: hidden; transform: translateY(-10px);
+            transition: all 0.3s ease; padding: 8px; margin-top: 8px; z-index: 1000;
+        }
+        .dropdown:hover .dropdown-menu {opacity: 1; visibility: visible; transform: translateY(0);}
+        .dropdown-menu a {
+            display: block; padding: 10px 16px; color: var(--color-text-secondary);
+            border-radius: 8px; font-size: 14px; transition: all 0.2s;
+        }
+        .dropdown-menu a::after {display: none !important;}
+        .dropdown-menu a:hover {background: var(--color-bg-card-hover); color: var(--color-text-primary);}
+        .dropdown > a::after {
+            content: '\f107' !important; font-family: 'Font Awesome 6 Free' !important;
+            font-weight: 900; margin-left: 6px; font-size: 12px;
+            position: static !important; width: auto !important; height: auto !important;
+            background: none !important;
+        }
+
+        /* Page Hero Section */
+        .page-hero {
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.95) 0%, rgba(30, 36, 51, 0.95) 100%),
+                        url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1920&q=80') center/cover;
+            padding: 140px 0 100px;
+            text-align: center;
+            border-bottom: 1px solid rgba(95, 208, 104, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(95, 208, 104, 0.15), transparent);
+            filter: blur(80px);
+        }
+
+        .page-hero h1 {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .page-hero p {
+            font-size: 1.2em;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* About Section Styles */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+        }
+
+        .about-card {
+            background: var(--color-bg-card);
+            border: 1px solid rgba(95, 208, 104, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            transition: var(--transition-base);
+        }
+
+        .about-card:hover {
+            border-color: rgba(95, 208, 104, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(95, 208, 104, 0.15);
+        }
+
+        .values-list {
+            list-style: none;
+            margin-top: var(--spacing-md);
+        }
+
+        .values-list li {
+            padding: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+            background: var(--color-bg-light);
+            border-left: 3px solid var(--color-primary);
+            border-radius: var(--radius-sm);
+        }
+
+        .section-label {
+            display: inline-block;
+            color: #5FD068;
+            background: rgba(95, 208, 104, 0.15);
+            font-size: 12px;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: var(--spacing-md);
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(95, 208, 104, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-bg-darker);
+            border-top: 1px solid rgba(95, 208, 104, 0.2);
+            color: var(--color-text-primary);
+            padding: var(--spacing-xl) 0 var(--spacing-md);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer h4 {
+            margin-bottom: var(--spacing-md);
+            color: var(--color-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-links a {
+            color: var(--color-text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .about-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/images/2023/01/MUDRA-WHITE-768x700.png" alt="Mundra Asset" style="height: 55px; filter: brightness(1.2);">
+                </a>
+            </div>
+
+            <nav>
+                <ul class="nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="pages/services/portfolio-management.html">Services</a>
+                        <div class="dropdown-menu">
+                            <a href="pages/services/portfolio-management.html"><i class="fas fa-chart-line" style="margin-right:8px;color:var(--color-accent-gold);"></i>Portfolio Management</a>
+                            <a href="pages/services/mutual-funds.html"><i class="fas fa-landmark" style="margin-right:8px;color:var(--color-accent-gold);"></i>Mutual Funds</a>
+                            <a href="pages/services/financial-planning.html"><i class="fas fa-piggy-bank" style="margin-right:8px;color:var(--color-accent-gold);"></i>Financial Planning</a>
+                            <a href="pages/services/insurance-planning.html"><i class="fas fa-umbrella" style="margin-right:8px;color:var(--color-accent-gold);"></i>Insurance Planning</a>
+                            <a href="pages/services/tax-planning.html"><i class="fas fa-calculator" style="margin-right:8px;color:var(--color-accent-gold);"></i>Tax Planning</a>
+                            <a href="pages/services/retirement-planning.html"><i class="fas fa-chart-pie" style="margin-right:8px;color:var(--color-accent-gold);"></i>Retirement Planning</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="pages/calculators/sip-calculator.html">Calculators</a>
+                        <div class="dropdown-menu">
+                            <a href="pages/calculators/sip-calculator.html"><i class="fas fa-chart-line" style="margin-right:8px;color:var(--color-accent-gold);"></i>SIP Calculator</a>
+                            <a href="pages/calculators/retirement-calculator.html"><i class="fas fa-chart-pie" style="margin-right:8px;color:var(--color-accent-gold);"></i>Retirement Calculator</a>
+                            <a href="pages/calculators/lumpsum-calculator.html"><i class="fas fa-money-bill-wave" style="margin-right:8px;color:var(--color-accent-gold);"></i>Lumpsum Calculator</a>
+                            <a href="pages/calculators/emi-calculator.html"><i class="fas fa-calculator" style="margin-right:8px;color:var(--color-accent-gold);"></i>EMI Calculator</a>
+                        </div>
+                    </li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Hero Section -->
+    <section class="page-hero">
+        <div class="container" style="position: relative; z-index: 2;">
+            <span class="section-label"><i class="fas fa-building" style="margin-right: 8px;"></i>ABOUT US</span>
+            <h1>Creating <span style="background: linear-gradient(135deg, #5FD068, #7FDC87); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Assets</span> for Your Future</h1>
+            <p style="max-width: 750px; margin: 0 auto; font-size: 19px; line-height: 1.7;">A Trusted Partner in Financial and Tax Planning Services since 2006</p>
+        </div>
+    </section>
+
+    <!-- About Content Section with Professional Imagery -->
+    <section class="section" style="background: #0F1419; padding: 100px 0;">
+        <div class="container">
+            <!-- Who We Are with Image -->
+            <div class="grid-2" style="gap: var(--spacing-3xl); align-items: center; margin-bottom: var(--spacing-3xl);">
+                <div>
+                    <span style="display: inline-block; padding: 6px 16px; background: rgba(95, 208, 104, 0.15); color: #5FD068; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: var(--spacing-md); border: 1px solid rgba(95, 208, 104, 0.3);">
+                        <i class="fas fa-users" style="margin-right: 6px;"></i>WHO WE ARE
+                    </span>
+                    <h2 style="font-size: 42px; font-weight: 800; margin-bottom: var(--spacing-lg); color: #E8EAF0;">Your Trusted <span style="background: linear-gradient(135deg, #5FD068, #7FDC87); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Financial Partners</span></h2>
+                    <p style="color: #B8BCCA; font-size: 17px; line-height: 1.8; margin-bottom: var(--spacing-md);">We are committed to providing reliable and professional financial & tax planning services to our clients to meet their growing needs.</p>
+                    <p style="color: #B8BCCA; font-size: 17px; line-height: 1.8; margin-bottom: var(--spacing-md);">With over 10 years of rich financial planning experience, we give our clients the edge over competition. Our ethical approach ensures client satisfaction and builds long-lasting trust in our services.</p>
+                    <p style="color: #B8BCCA; font-size: 17px; line-height: 1.8;">We base your financial plan keeping your needs under consideration to manage your life, goals and ambitions. We understand that this isn't just about today rather it's also about tomorrow.</p>
+                </div>
+                <div style="position: relative;">
+                    <div style="position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(95, 208, 104, 0.2); border: 1px solid rgba(95, 208, 104, 0.2);">
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80" alt="Professional team collaborating on financial strategy" style="width: 100%; height: 500px; object-fit: cover; display: block;">
+                        <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(95, 208, 104, 0.1) 0%, transparent 100%);"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission & Vision Cards -->
+            <div class="about-grid" style="margin-top: var(--spacing-3xl);">
+                <div class="about-card" style="background: linear-gradient(135deg, rgba(95, 208, 104, 0.05) 0%, transparent 100%), #1E2433; border: 1px solid rgba(95, 208, 104, 0.2); padding: var(--spacing-xl);">
+                    <div style="width: 60px; height: 60px; background: rgba(95, 208, 104, 0.15); border: 1px solid rgba(95, 208, 104, 0.3); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: var(--spacing-md);">
+                        <i class="fas fa-bullseye" style="font-size: 28px; color: #5FD068;"></i>
+                    </div>
+                    <h2 style="font-size: 28px; font-weight: 700; color: #E8EAF0; margin-bottom: var(--spacing-md);">Our <span style="color: #5FD068;">Mission</span></h2>
+                    <p style="color: #B8BCCA; font-size: 16px; line-height: 1.8; margin-bottom: var(--spacing-sm);">Our mission is to provide valued and trusted financial and tax planning advice and to build strong and long-lasting relationships with our clients.</p>
+                    <p style="color: #B8BCCA; font-size: 16px; line-height: 1.8;">We provide a multitude of quality, cost-effective and time-bound services which are personalized and value-driven through high ethical and professional standards.</p>
+                </div>
+
+                <div class="about-card" style="background: linear-gradient(135deg, rgba(95, 208, 104, 0.05) 0%, transparent 100%), #1E2433; border: 1px solid rgba(95, 208, 104, 0.2); padding: var(--spacing-xl);">
+                    <div style="width: 60px; height: 60px; background: rgba(95, 208, 104, 0.15); border: 1px solid rgba(95, 208, 104, 0.3); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: var(--spacing-md);">
+                        <i class="fas fa-eye" style="font-size: 28px; color: #5FD068;"></i>
+                    </div>
+                    <h2 style="font-size: 28px; font-weight: 700; color: #E8EAF0; margin-bottom: var(--spacing-md);">Our <span style="color: #5FD068;">Vision</span></h2>
+                    <p style="color: #B8BCCA; font-size: 16px; line-height: 1.8; margin-bottom: var(--spacing-sm);">Be a global leader by delivering high quality of standards in financial planning services to our customers.</p>
+                    <p style="color: #B8BCCA; font-size: 16px; line-height: 1.8;">We strive to be the most trusted name in financial advisory, helping thousands achieve their financial dreams through expert guidance and unwavering commitment.</p>
+                </div>
+            </div>
+
+            <div class="about-grid" style="margin-top: var(--spacing-xl);">
+                <div class="about-card">
+                    <h2><span class="gradient-text">Our</span> Vision</h2>
+                    <p>Be a global leader by delivering high quality of standards in financial planning services to our customers.</p>
+                </div>
+
+                <div class="about-card">
+                    <h2><span class="gradient-text">Our</span> Values</h2>
+                    <ul class="values-list">
+                        <li><strong>Client First Approach:</strong> We base your financial plan keeping your needs under consideration to manage your life, goals and ambitions.</li>
+                        <li><strong>Integrity:</strong> High ethical and professional standards guide all our recommendations and services.</li>
+                        <li><strong>Excellence:</strong> Committed to delivering the highest quality of financial planning services.</li>
+                        <li><strong>Trust:</strong> Building long-lasting relationships through reliable and professional service.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section" style="background: var(--color-bg-darker);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: var(--spacing-xl);">
+                <span class="section-label">Why Choose Us</span>
+                <h2>What Makes Us <span class="gradient-text">Different</span></h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <i class="fas fa-user-tie" style="font-size: 48px; color: var(--color-primary-gold); margin-bottom: var(--spacing-md);"></i>
+                    <h3>Quality and Personalized Service</h3>
+                    <p>We take time to understand each client's unique challenges and goals and provide solutions tailored to them. We maintain a one-to-one relationship with the client.</p>
+                </div>
+
+                <div class="about-card">
+                    <i class="fas fa-balance-scale" style="font-size: 48px; color: var(--color-primary-gold); margin-bottom: var(--spacing-md);"></i>
+                    <h3>Unbiased Advice</h3>
+                    <p>Our advice is focused on what is in the best interest of the client, and is not influenced by hype and market hearsay. Thus our planning advice is trustable & clients rely on us.</p>
+                </div>
+
+                <div class="about-card">
+                    <i class="fas fa-chart-line" style="font-size: 48px; color: var(--color-primary-gold); margin-bottom: var(--spacing-md);"></i>
+                    <h3>Experience & Expertise</h3>
+                    <p>Our more than 10 years of rich financial planning experience gives us the edge over competition. Our blend of systems and expertise allows you to achieve your financial ambitions confidently.</p>
+                </div>
+
+                <div class="about-card">
+                    <i class="fas fa-shield-alt" style="font-size: 48px; color: var(--color-primary-gold); margin-bottom: var(--spacing-md);"></i>
+                    <h3>Trusted Partnership</h3>
+                    <p>We build strong and long-lasting relationships with our clients through high ethical and professional standards, ensuring your trust in our services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>Mundra Asset</h4>
+                    <p>Creating Assets for Your Future</p>
+                    <p>We are committed to providing reliable and professional financial & tax planning services.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="pages/legal/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="pages/legal/terms-of-use.html">Terms of Use</a></li>
+                        <li><a href="pages/legal/commission-disclosure.html">Commission Disclosure</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#services">Financial Planning</a></li>
+                        <li><a href="pages/services/mutual-funds.html">Mutual Funds</a></li>
+                        <li><a href="index.html#services">Tax Planning</a></li>
+                        <li><a href="index.html#services">Insurance</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> +91 99874 66750</li>
+                        <li><i class="fas fa-envelope"></i> contact@mundraasset.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; padding-top: var(--spacing-md); border-top: 1px solid rgba(201, 169, 98, 0.15);">
+                <p style="color: var(--color-text-muted);">&copy; 2024 Mundra Asset. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

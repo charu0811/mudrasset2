@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIP Calculator - Mundra Asset | Calculate Your SIP Returns</title>
+    <meta name="description" content="Free SIP Calculator to calculate potential returns on your Systematic Investment Plan. Plan your mutual fund investments with Mundra Asset.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="../../css/theme.css">
+    
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, rgba(8, 10, 15, 0.92) 0%, rgba(26, 31, 58, 0.90) 100%),
+                        url('https://images.unsplash.com/photo-1554224311-beee-9970ece?w=1920&q=80') center/cover;
+            padding: 100px 0 60px;
+            text-align: center;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .calculator-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+        }
+        
+        .calculator-input {
+            background: var(--color-bg-card);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+        }
+        
+        .calculator-result {
+            background: var(--color-bg-card);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            position: sticky;
+            top: 100px;
+        }
+        
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+            color: var(--color-text-primary);
+            font-size: 14px;
+        }
+        
+        .form-group input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: var(--radius-sm);
+            background: var(--color-bg-light);
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .form-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+        
+        .form-group input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+        
+        .value-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .value-display .value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        
+        .result-card {
+            background: var(--color-bg-light);
+            border-left: 4px solid var(--color-primary);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .result-card h4 {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-text-muted);
+            margin-bottom: 8px;
+        }
+        
+        .result-card .amount {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--color-text-primary);
+        }
+        
+        .result-highlight {
+            background: var(--gradient-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            text-align: center;
+            margin-top: var(--spacing-md);
+            color: var(--color-bg-darker);
+        }
+        
+        .result-highlight h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--color-bg-darker);
+        }
+        
+        .result-highlight .total {
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--color-bg-darker);
+        }
+        
+        @media (max-width: 768px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .calculator-result {
+                position: static;
+            }
+        }
+    </style>
+<style>
+.dropdown{position:relative;}.dropdown-menu{position:absolute;top:100%;left:0;min-width:250px;background:var(--color-bg-card);border:1px solid var(--color-border-light);border-radius:var(--radius-md);box-shadow:var(--shadow-xl);opacity:0;visibility:hidden;transform:translateY(-10px);transition:var(--transition-fast);padding:var(--spacing-sm);margin-top:var(--spacing-xs);z-index:1000;}.dropdown:hover .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0);}.dropdown-menu a{display:block;padding:var(--spacing-sm) var(--spacing-md);color:var(--color-text-secondary);border-radius:var(--radius-sm);font-size:14px;transition:var(--transition-fast);}.dropdown-menu a::after{display:none;}.dropdown-menu a:hover{background:var(--color-bg-hover);color:var(--color-text-primary);}.dropdown>a::after{content:'\f107';font-family:'Font Awesome 6 Free';font-weight:900;margin-left:6px;font-size:12px;}
+</style>
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="../../index.html">
+                    <img src="../../assets/images/2023/01/MUDRA-WHITE-768x700.png" alt="Mundra Asset">
+                </a>
+            </div>
+            <nav>
+                                <ul class="nav">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../about-us.html">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="../services/portfolio-management.html">Services</a>
+                        <div class="dropdown-menu">
+                            <a href="../services/portfolio-management.html"><i class="fas fa-chart-line" style="margin-right:8px;color:var(--color-accent);"></i>Portfolio Management</a>
+                            <a href="../services/mutual-funds.html"><i class="fas fa-landmark" style="margin-right:8px;color:var(--color-accent);"></i>Mutual Funds</a>
+                            <a href="../services/financial-planning.html"><i class="fas fa-piggy-bank" style="margin-right:8px;color:var(--color-accent);"></i>Financial Planning</a>
+                            <a href="../services/insurance-planning.html"><i class="fas fa-umbrella" style="margin-right:8px;color:var(--color-accent);"></i>Insurance Planning</a>
+                            <a href="../services/tax-planning.html"><i class="fas fa-calculator" style="margin-right:8px;color:var(--color-accent);"></i>Tax Planning</a>
+                            <a href="../services/retirement-planning.html"><i class="fas fa-chart-pie" style="margin-right:8px;color:var(--color-accent);"></i>Retirement Planning</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="sip-calculator.html">Calculators</a>
+                        <div class="dropdown-menu">
+                            <a href="sip-calculator.html"><i class="fas fa-chart-line" style="margin-right:8px;color:var(--color-accent);"></i>SIP Calculator</a>
+                            <a href="retirement-calculator.html"><i class="fas fa-chart-pie" style="margin-right:8px;color:var(--color-accent);"></i>Retirement Calculator</a>
+                            <a href="lumpsum-calculator.html"><i class="fas fa-money-bill-wave" style="margin-right:8px;color:var(--color-accent);"></i>Lumpsum Calculator</a>
+                            <a href="emi-calculator.html"><i class="fas fa-calculator" style="margin-right:8px;color:var(--color-accent);"></i>EMI Calculator</a>
+                        </div>
+                    </li>
+                    <li><a href="../../contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <span class="section-label">Financial Tools</span>
+            <h1>SIP <span class="gradient-text">Calculator</span></h1>
+            <p style="font-size: 1.2em; max-width: 700px; margin: 0 auto; color: var(--color-text-secondary);">
+                Calculate the potential returns on your Systematic Investment Plan
+            </p>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="section">
+        <div class="calculator-container container">
+            <div class="calculator-grid">
+                <!-- Input Section -->
+                <div class="calculator-input">
+                    <h2 style="margin-bottom: var(--spacing-lg);">Investment <span class="gradient-text">Details</span></h2>
+
+                    <div class="form-group">
+                        <div class="value-display">
+                            <label>Monthly Investment</label>
+                            <span class="value">₹<span id="monthlyDisplay">5000</span></span>
+                        </div>
+                        <input type="range" id="monthlyInvestment" min="500" max="100000" value="5000" step="500">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="value-display">
+                            <label>Expected Return Rate (% p.a.)</label>
+                            <span class="value"><span id="rateDisplay">12</span>%</span>
+                        </div>
+                        <input type="range" id="returnRate" min="1" max="30" value="12" step="0.5">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="value-display">
+                            <label>Time Period (Years)</label>
+                            <span class="value"><span id="periodDisplay">10</span> years</span>
+                        </div>
+                        <input type="range" id="timePeriod" min="1" max="40" value="10" step="1">
+                    </div>
+
+                    <button onclick="calculateSIP()" class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-md);">
+                        <i class="fas fa-calculator"></i> Calculate Returns
+                    </button>
+                </div>
+
+                <!-- Result Section -->
+                <div class="calculator-result">
+                    <h2 style="margin-bottom: var(--spacing-lg);">Investment <span class="gradient-text">Summary</span></h2>
+
+                    <div class="result-card">
+                        <h4>Total Investment</h4>
+                        <div class="amount">₹<span id="totalInvested">6,00,000</span></div>
+                    </div>
+
+                    <div class="result-card">
+                        <h4>Estimated Returns</h4>
+                        <div class="amount" style="color: var(--color-primary);">₹<span id="estimatedReturns">5,49,451</span></div>
+                    </div>
+
+                    <div class="result-highlight">
+                        <h3>Maturity Value</h3>
+                        <div class="total">₹<span id="totalValue">11,49,451</span></div>
+                    </div>
+
+                    <div style="margin-top: var(--spacing-lg); padding-top: var(--spacing-lg); border-top: 1px solid rgba(139, 92, 246, 0.15);">
+                        <p style="font-size: 14px; color: var(--color-text-muted); text-align: center; margin: 0;">
+                            <i class="fas fa-info-circle"></i> Values are approximate and for illustration purposes only.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Section -->
+            <div style="margin-top: var(--spacing-xl); padding: var(--spacing-lg); background: var(--color-bg-card); border-radius: var(--radius-lg); border: 1px solid rgba(139, 92, 246, 0.15);">
+                <h3 style="margin-bottom: var(--spacing-md);">What is <span class="gradient-text">SIP</span>?</h3>
+                <p style="color: var(--color-text-secondary); margin-bottom: var(--spacing-md);">
+                    A Systematic Investment Plan (SIP) is a smart financial planning tool that helps you invest a fixed amount regularly in mutual funds. It's one of the best ways to achieve your long-term financial goals through disciplined investing.
+                </p>
+                <div class="grid-3" style="margin-top: var(--spacing-lg);">
+                    <div>
+                        <i class="fas fa-rupee-sign" style="font-size: 32px; color: var(--color-primary); margin-bottom: var(--spacing-sm);"></i>
+                        <h4>Disciplined Investing</h4>
+                        <p style="font-size: 14px; color: var(--color-text-muted);">Regular investments help build wealth over time</p>
+                    </div>
+                    <div>
+                        <i class="fas fa-chart-line" style="font-size: 32px; color: var(--color-primary); margin-bottom: var(--spacing-sm);"></i>
+                        <h4>Rupee Cost Averaging</h4>
+                        <p style="font-size: 14px; color: var(--color-text-muted);">Average out market volatility</p>
+                    </div>
+                    <div>
+                        <i class="fas fa-piggy-bank" style="font-size: 32px; color: var(--color-primary); margin-bottom: var(--spacing-sm);"></i>
+                        <h4>Power of Compounding</h4>
+                        <p style="font-size: 14px; color: var(--color-text-muted);">Earn returns on your returns</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="grid-4">
+                <div>
+                    <h4>Mundra Asset</h4>
+                    <p style="color: var(--color-text-secondary);">Creating Assets for Your Future</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../about-us.html">About Us</a></li>
+                        <li><a href="../../contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Calculators</h4>
+                    <ul class="footer-links">
+                        <li><a href="sip-calculator.html">SIP Calculator</a></li>
+                        <li><a href="retirement-calculator.html">Retirement Planner</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li>+91 99874 66750</li>
+                        <li>contact@mundraasset.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: var(--spacing-md); border-top: 1px solid rgba(139, 92, 246, 0.15); margin-top: var(--spacing-lg);">
+                <p style="color: var(--color-text-muted); margin: 0;">&copy; 2024 Mundra Asset. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize calculator
+        const monthlyInput = document.getElementById('monthlyInvestment');
+        const rateInput = document.getElementById('returnRate');
+        const periodInput = document.getElementById('timePeriod');
+
+        // Update displays
+        monthlyInput.addEventListener('input', () => {
+            document.getElementById('monthlyDisplay').textContent = formatNumber(monthlyInput.value);
+            calculateSIP();
+        });
+
+        rateInput.addEventListener('input', () => {
+            document.getElementById('rateDisplay').textContent = rateInput.value;
+            calculateSIP();
+        });
+
+        periodInput.addEventListener('input', () => {
+            document.getElementById('periodDisplay').textContent = periodInput.value;
+            calculateSIP();
+        });
+
+        function calculateSIP() {
+            const monthly = parseFloat(monthlyInput.value);
+            const rate = parseFloat(rateInput.value) / 100 / 12;
+            const months = parseFloat(periodInput.value) * 12;
+
+            // SIP Formula: M × ({[1 + i]^n – 1} / i) × (1 + i)
+            const maturityValue = monthly * (Math.pow(1 + rate, months) - 1) / rate * (1 + rate);
+            const invested = monthly * months;
+            const returns = maturityValue - invested;
+
+            document.getElementById('totalInvested').textContent = formatNumber(Math.round(invested));
+            document.getElementById('estimatedReturns').textContent = formatNumber(Math.round(returns));
+            document.getElementById('totalValue').textContent = formatNumber(Math.round(maturityValue));
+        }
+
+        function formatNumber(num) {
+            return new Intl.NumberFormat('en-IN').format(num);
+        }
+
+        // Calculate on page load
+        calculateSIP();
+    </script>
+</body>
+</html>

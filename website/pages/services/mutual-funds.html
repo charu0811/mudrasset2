@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutual Funds - Mundra Asset</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/theme.css">
+
+    <style>
+        .dropdown {position: relative;}
+        .dropdown-menu {
+            position: absolute; top: 100%; left: 0; min-width: 250px;
+            background: var(--color-bg-card); border: 1px solid var(--color-border-light);
+            border-radius: var(--radius-md); box-shadow: var(--shadow-xl);
+            opacity: 0; visibility: hidden; transform: translateY(-10px);
+            transition: var(--transition-fast); padding: var(--spacing-sm);
+            margin-top: var(--spacing-xs); z-index: 1000;
+        }
+        .dropdown:hover .dropdown-menu {opacity: 1; visibility: visible; transform: translateY(0);}
+        .dropdown-menu a {
+            display: block; padding: var(--spacing-sm) var(--spacing-md);
+            color: var(--color-text-secondary); border-radius: var(--radius-sm);
+            font-size: 14px; transition: var(--transition-fast);
+        }
+        .dropdown-menu a::after {display: none;}
+        .dropdown-menu a:hover {background: var(--color-bg-hover); color: var(--color-text-primary);}
+        .dropdown > a::after {
+            content: '\f107'; font-family: 'Font Awesome 6 Free';
+            font-weight: 900; margin-left: 6px; font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="../../index.html">
+                    <img src="../../assets/images/2023/01/MUDRA-COLOR.png" alt="Mundra Asset">
+                </a>
+            </div>
+            <nav>
+                <ul class="nav">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../about-us.html">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="portfolio-management.html">Services</a>
+                        <div class="dropdown-menu">
+                            <a href="portfolio-management.html"><i class="fas fa-chart-line" style="margin-right: 8px; color: var(--color-accent);"></i>Portfolio Management</a>
+                            <a href="mutual-funds.html"><i class="fas fa-landmark" style="margin-right: 8px; color: var(--color-accent);"></i>Mutual Funds</a>
+                            <a href="financial-planning.html"><i class="fas fa-piggy-bank" style="margin-right: 8px; color: var(--color-accent);"></i>Financial Planning</a>
+                            <a href="insurance-planning.html"><i class="fas fa-umbrella" style="margin-right: 8px; color: var(--color-accent);"></i>Insurance Planning</a>
+                            <a href="tax-planning.html"><i class="fas fa-calculator" style="margin-right: 8px; color: var(--color-accent);"></i>Tax Planning</a>
+                            <a href="retirement-planning.html"><i class="fas fa-chart-pie" style="margin-right: 8px; color: var(--color-accent);"></i>Retirement Planning</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="../calculators/sip-calculator.html">Calculators</a>
+                        <div class="dropdown-menu">
+                            <a href="../calculators/sip-calculator.html"><i class="fas fa-chart-line" style="margin-right: 8px; color: var(--color-accent);"></i>SIP Calculator</a>
+                            <a href="../calculators/retirement-calculator.html"><i class="fas fa-chart-pie" style="margin-right: 8px; color: var(--color-accent);"></i>Retirement Calculator</a>
+                            <a href="../calculators/lumpsum-calculator.html"><i class="fas fa-money-bill-wave" style="margin-right: 8px; color: var(--color-accent);"></i>Lumpsum Calculator</a>
+                            <a href="../calculators/emi-calculator.html"><i class="fas fa-calculator" style="margin-right: 8px; color: var(--color-accent);"></i>EMI Calculator</a>
+                        </div>
+                    </li>
+                    <li><a href="../../contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <span class="section-label">Investment Solutions</span>
+            <h1>Mutual Funds <span class="gradient-text">Investment</span></h1>
+            <p style="font-size: 18px; max-width: 700px; margin: 0 auto;">
+                Expert guidance on mutual fund selection and investment strategies tailored to your financial goals
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid-2" style="gap: var(--spacing-3xl); align-items: center; margin-bottom: var(--spacing-3xl);">
+                <div class="fade-in">
+                    <h2>Smart Investment Solutions</h2>
+                    <p style="font-size: 18px; color: var(--color-text-secondary); margin-bottom: var(--spacing-lg);">
+                        Mutual funds offer a diversified, professionally managed investment solution perfect for building long-term wealth.
+                    </p>
+                    <p style="color: var(--color-text-secondary); margin-bottom: var(--spacing-lg);">
+                        Our expert team helps you navigate the complex world of mutual funds, selecting the right schemes that align with your risk profile and financial objectives.
+                    </p>
+                    <div style="display: flex; gap: var(--spacing-md);">
+                        <div style="flex: 1;">
+                            <div style="font-size: 32px; font-weight: 700; color: var(--color-accent); margin-bottom: var(--spacing-xs);">500+</div>
+                            <p style="color: var(--color-text-muted); font-size: 14px; margin: 0;">Fund Options</p>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 32px; font-weight: 700; color: var(--color-accent); margin-bottom: var(--spacing-xs);">15%</div>
+                            <p style="color: var(--color-text-muted); font-size: 14px; margin: 0;">Avg. Annual Returns</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in" style="animation-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=800&q=80" 
+                         alt="Mutual Funds" 
+                         style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); border: 1px solid var(--color-border-light);">
+                </div>
+            </div>
+
+            <h2 style="text-align: center; margin-bottom: var(--spacing-3xl);">Types of Mutual Funds</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: rgba(8, 145, 178, 0.1); border: 1px solid var(--color-accent); border-radius: var(--radius-sm); color: var(--color-accent); font-size: 24px; margin-bottom: var(--spacing-md);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 style="margin-bottom: var(--spacing-sm);">Equity Funds</h3>
+                    <p style="color: var(--color-text-secondary);">
+                        High-growth potential funds investing primarily in stocks. Ideal for long-term wealth creation.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: rgba(8, 145, 178, 0.1); border: 1px solid var(--color-accent); border-radius: var(--radius-sm); color: var(--color-accent); font-size: 24px; margin-bottom: var(--spacing-md);">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3 style="margin-bottom: var(--spacing-sm);">Debt Funds</h3>
+                    <p style="color: var(--color-text-secondary);">
+                        Lower-risk investments in bonds and fixed-income securities for steady returns.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: rgba(8, 145, 178, 0.1); border: 1px solid var(--color-accent); border-radius: var(--radius-sm); color: var(--color-accent); font-size: 24px; margin-bottom: var(--spacing-md);">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3 style="margin-bottom: var(--spacing-sm);">Hybrid Funds</h3>
+                    <p style="color: var(--color-text-secondary);">
+                        Balanced portfolios combining equity and debt for optimal risk-return balance.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: rgba(8, 145, 178, 0.1); border: 1px solid var(--color-accent); border-radius: var(--radius-sm); color: var(--color-accent); font-size: 24px; margin-bottom: var(--spacing-md);">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 style="margin-bottom: var(--spacing-sm);">Tax-Saving Funds</h3>
+                    <p style="color: var(--color-text-secondary);">
+                        ELSS funds offering tax benefits under Section 80C while building wealth.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: rgba(8, 145, 178, 0.1); border: 1px solid var(--color-accent); border-radius: var(--radius-sm); color: var(--color-accent); font-size: 24px; margin-bottom: var(--spacing-md);">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 style="margin-bottom: var(--spacing-sm);">International Funds</h3>
+                    <p style="color: var(--color-text-secondary);">
+                        Diversify globally by investing in international markets and companies.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: rgba(8, 145, 178, 0.1); border: 1px solid var(--color-accent); border-radius: var(--radius-sm); color: var(--color-accent); font-size: 24px; margin-bottom: var(--spacing-md);">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 style="margin-bottom: var(--spacing-sm);">Sector Funds</h3>
+                    <p style="color: var(--color-text-secondary);">
+                        Focused investments in specific sectors like technology, pharma, or banking.
+                    </p>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(34, 211, 238, 0.05) 100%); 
+                        border: 1px solid var(--color-border-light); 
+                        padding: var(--spacing-2xl); 
+                        border-radius: var(--radius-lg); 
+                        margin-top: var(--spacing-3xl); 
+                        text-align: center;">
+                <h2 style="margin-bottom: var(--spacing-md);">Start Investing Today</h2>
+                <p style="font-size: 18px; color: var(--color-text-secondary); margin-bottom: var(--spacing-lg); max-width: 700px; margin-left: auto; margin-right: auto;">
+                    Let our experts help you build a diversified mutual fund portfolio
+                </p>
+                <a href="../../contact.html" class="btn btn-primary">
+                    Get Started <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p style="text-align: center; color: var(--color-text-muted);">&copy; 2024 Mundra Asset. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

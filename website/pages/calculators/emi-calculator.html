@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMI Calculator - Mundra Asset</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/theme.css">
+<style>
+.dropdown{position:relative;}.dropdown-menu{position:absolute;top:100%;left:0;min-width:250px;background:var(--color-bg-card);border:1px solid var(--color-border-light);border-radius:var(--radius-md);box-shadow:var(--shadow-xl);opacity:0;visibility:hidden;transform:translateY(-10px);transition:var(--transition-fast);padding:var(--spacing-sm);margin-top:var(--spacing-xs);z-index:1000;}.dropdown:hover .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0);}.dropdown-menu a{display:block;padding:var(--spacing-sm) var(--spacing-md);color:var(--color-text-secondary);border-radius:var(--radius-sm);font-size:14px;transition:var(--transition-fast);}.dropdown-menu a::after{display:none;}.dropdown-menu a:hover{background:var(--color-bg-hover);color:var(--color-text-primary);}.dropdown>a::after{content:'\f107';font-family:'Font Awesome 6 Free';font-weight:900;margin-left:6px;font-size:12px;}
+</style>
+
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="../../index.html">
+                    <img src="../../assets/images/2023/01/MUDRA-COLOR.png" alt="Mundra Asset">
+                </a>
+            </div>
+            <nav>
+                                <ul class="nav">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../about-us.html">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="../services/portfolio-management.html">Services</a>
+                        <div class="dropdown-menu">
+                            <a href="../services/portfolio-management.html"><i class="fas fa-chart-line" style="margin-right:8px;color:var(--color-accent);"></i>Portfolio Management</a>
+                            <a href="../services/mutual-funds.html"><i class="fas fa-landmark" style="margin-right:8px;color:var(--color-accent);"></i>Mutual Funds</a>
+                            <a href="../services/financial-planning.html"><i class="fas fa-piggy-bank" style="margin-right:8px;color:var(--color-accent);"></i>Financial Planning</a>
+                            <a href="../services/insurance-planning.html"><i class="fas fa-umbrella" style="margin-right:8px;color:var(--color-accent);"></i>Insurance Planning</a>
+                            <a href="../services/tax-planning.html"><i class="fas fa-calculator" style="margin-right:8px;color:var(--color-accent);"></i>Tax Planning</a>
+                            <a href="../services/retirement-planning.html"><i class="fas fa-chart-pie" style="margin-right:8px;color:var(--color-accent);"></i>Retirement Planning</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="sip-calculator.html">Calculators</a>
+                        <div class="dropdown-menu">
+                            <a href="sip-calculator.html"><i class="fas fa-chart-line" style="margin-right:8px;color:var(--color-accent);"></i>SIP Calculator</a>
+                            <a href="retirement-calculator.html"><i class="fas fa-chart-pie" style="margin-right:8px;color:var(--color-accent);"></i>Retirement Calculator</a>
+                            <a href="lumpsum-calculator.html"><i class="fas fa-money-bill-wave" style="margin-right:8px;color:var(--color-accent);"></i>Lumpsum Calculator</a>
+                            <a href="emi-calculator.html"><i class="fas fa-calculator" style="margin-right:8px;color:var(--color-accent);"></i>EMI Calculator</a>
+                        </div>
+                    </li>
+                    <li><a href="../../contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <span class="section-label">Financial Tools</span>
+            <h1>EMI <span class="gradient-text">Calculator</span></h1>
+            <p style="font-size: 18px; max-width: 700px; margin: 0 auto;">
+                Calculate your loan EMI and total interest payable
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid-2" style="gap: var(--spacing-3xl); align-items: start;">
+                <!-- Calculator Form -->
+                <div class="card">
+                    <h3 style="margin-bottom: var(--spacing-lg);">Calculate EMI</h3>
+                    
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <label style="display: block; margin-bottom: var(--spacing-sm); color: var(--color-text-secondary); font-weight: 500;">
+                            Loan Amount: <span id="loanValue" style="color: var(--color-accent);">₹50,00,000</span>
+                        </label>
+                        <input type="range" id="loanAmount" min="100000" max="50000000" value="5000000" step="50000"
+                               style="width: 100%;">
+                    </div>
+
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <label style="display: block; margin-bottom: var(--spacing-sm); color: var(--color-text-secondary); font-weight: 500;">
+                            Interest Rate (p.a.): <span id="rateValue" style="color: var(--color-accent);">8.5%</span>
+                        </label>
+                        <input type="range" id="interestRate" min="5" max="20" value="8.5" step="0.1"
+                               style="width: 100%;">
+                    </div>
+
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <label style="display: block; margin-bottom: var(--spacing-sm); color: var(--color-text-secondary); font-weight: 500;">
+                            Loan Tenure: <span id="tenureValue" style="color: var(--color-accent);">20 years</span>
+                        </label>
+                        <input type="range" id="tenure" min="1" max="30" value="20" step="1"
+                               style="width: 100%;">
+                    </div>
+
+                    <button onclick="calculateEMI()" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-calculator" style="margin-right: 8px;"></i>
+                        Calculate EMI
+                    </button>
+
+                    <div style="margin-top: var(--spacing-lg); padding: var(--spacing-md); background: rgba(8, 145, 178, 0.05); border-radius: var(--radius-md); border-left: 3px solid var(--color-accent);">
+                        <p style="color: var(--color-text-secondary); font-size: 14px; margin: 0;">
+                            <i class="fas fa-info-circle" style="color: var(--color-accent); margin-right: 6px;"></i>
+                            EMI Formula: P × r × (1 + r)ⁿ / ((1 + r)ⁿ - 1), where P is loan amount, r is monthly interest rate, and n is number of months.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div>
+                    <div class="card" style="margin-bottom: var(--spacing-lg);">
+                        <h3 style="margin-bottom: var(--spacing-lg);">Loan Summary</h3>
+                        
+                        <div style="padding: var(--spacing-xl); background: linear-gradient(135deg, rgba(8, 145, 178, 0.15) 0%, rgba(34, 211, 238, 0.1) 100%); border-radius: var(--radius-md); margin-bottom: var(--spacing-lg); text-align: center;">
+                            <p style="color: var(--color-text-muted); font-size: 14px; margin-bottom: 4px;">Monthly EMI</p>
+                            <h1 id="emiDisplay" style="color: var(--color-accent); margin: 0;">₹0</h1>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                            <div style="padding: var(--spacing-md); background: rgba(8, 145, 178, 0.05); border-radius: var(--radius-md); text-align: center;">
+                                <p style="color: var(--color-text-muted); font-size: 13px; margin-bottom: 4px;">Principal Amount</p>
+                                <h3 id="principalDisplay" style="color: var(--color-text-primary); margin: 0; font-size: 18px;">₹0</h3>
+                            </div>
+                            <div style="padding: var(--spacing-md); background: rgba(8, 145, 178, 0.05); border-radius: var(--radius-md); text-align: center;">
+                                <p style="color: var(--color-text-muted); font-size: 13px; margin-bottom: 4px;">Total Interest</p>
+                                <h3 id="interestDisplay" style="color: var(--color-warning); margin: 0; font-size: 18px;">₹0</h3>
+                            </div>
+                        </div>
+
+                        <div style="padding: var(--spacing-md); background: rgba(8, 145, 178, 0.05); border-radius: var(--radius-md); margin-bottom: var(--spacing-lg);">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: var(--color-text-secondary); font-weight: 600;">Total Amount Payable</span>
+                                <span id="totalDisplay" style="color: var(--color-accent); font-weight: 700; font-size: 20px;">₹0</span>
+                            </div>
+                        </div>
+
+                        <!-- Bar Chart -->
+                        <div style="margin-bottom: var(--spacing-md);">
+                            <div style="display: flex; gap: var(--spacing-sm); height: 40px; border-radius: var(--radius-md); overflow: hidden;">
+                                <div id="principalBar" style="background: var(--color-accent); transition: var(--transition-base);"></div>
+                                <div id="interestBar" style="background: var(--color-warning); transition: var(--transition-base);"></div>
+                            </div>
+                            <div style="display: flex; gap: var(--spacing-lg); margin-top: var(--spacing-md); justify-content: center;">
+                                <div style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                                    <div style="width: 12px; height: 12px; background: var(--color-accent); border-radius: 2px;"></div>
+                                    <span style="font-size: 14px; color: var(--color-text-secondary);">Principal</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                                    <div style="width: 12px; height: 12px; background: var(--color-warning); border-radius: 2px;"></div>
+                                    <span style="font-size: 14px; color: var(--color-text-secondary);">Interest</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(34, 211, 238, 0.05) 100%);">
+                        <h4 style="margin-bottom: var(--spacing-md); display: flex; align-items: center; gap: var(--spacing-sm);">
+                            <i class="fas fa-lightbulb" style="color: var(--color-accent);"></i>
+                            Tips to Reduce EMI
+                        </h4>
+                        <ul style="list-style: none; padding: 0; color: var(--color-text-secondary); font-size: 14px;">
+                            <li style="margin-bottom: var(--spacing-sm); display: flex; gap: var(--spacing-sm);">
+                                <i class="fas fa-check" style="color: var(--color-accent); margin-top: 4px;"></i>
+                                <span>Make a higher down payment to reduce loan amount</span>
+                            </li>
+                            <li style="margin-bottom: var(--spacing-sm); display: flex; gap: var(--spacing-sm);">
+                                <i class="fas fa-check" style="color: var(--color-accent); margin-top: 4px;"></i>
+                                <span>Opt for longer tenure to reduce monthly burden</span>
+                            </li>
+                            <li style="margin-bottom: var(--spacing-sm); display: flex; gap: var(--spacing-sm);">
+                                <i class="fas fa-check" style="color: var(--color-accent); margin-top: 4px;"></i>
+                                <span>Compare interest rates from multiple lenders</span>
+                            </li>
+                            <li style="margin-bottom: var(--spacing-sm); display: flex; gap: var(--spacing-sm);">
+                                <i class="fas fa-check" style="color: var(--color-accent); margin-top: 4px;"></i>
+                                <span>Make prepayments when possible to reduce principal</span>
+                            </li>
+                            <li style="display: flex; gap: var(--spacing-sm);">
+                                <i class="fas fa-check" style="color: var(--color-accent); margin-top: 4px;"></i>
+                                <span>Maintain good credit score for better rates</span>
+                            </li>
+                        </ul>
+                        <a href="../../contact.html" class="btn btn-outline" style="width: 100%; margin-top: var(--spacing-md);">
+                            Get Loan Advice <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p style="text-align: center; color: var(--color-text-muted);">&copy; 2024 Mundra Asset. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Update slider values
+        document.getElementById('loanAmount').addEventListener('input', function() {
+            const value = parseInt(this.value);
+            document.getElementById('loanValue').textContent = '₹' + value.toLocaleString('en-IN');
+            calculateEMI();
+        });
+
+        document.getElementById('interestRate').addEventListener('input', function() {
+            document.getElementById('rateValue').textContent = this.value + '%';
+            calculateEMI();
+        });
+
+        document.getElementById('tenure').addEventListener('input', function() {
+            document.getElementById('tenureValue').textContent = this.value + ' years';
+            calculateEMI();
+        });
+
+        function calculateEMI() {
+            const principal = parseInt(document.getElementById('loanAmount').value);
+            const annualRate = parseFloat(document.getElementById('interestRate').value);
+            const years = parseInt(document.getElementById('tenure').value);
+
+            const monthlyRate = annualRate / 12 / 100;
+            const months = years * 12;
+
+            // EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)
+            const emi = principal * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1);
+            const totalAmount = emi * months;
+            const totalInterest = totalAmount - principal;
+
+            // Update displays
+            document.getElementById('emiDisplay').textContent = '₹' + Math.round(emi).toLocaleString('en-IN');
+            document.getElementById('principalDisplay').textContent = '₹' + principal.toLocaleString('en-IN');
+            document.getElementById('interestDisplay').textContent = '₹' + Math.round(totalInterest).toLocaleString('en-IN');
+            document.getElementById('totalDisplay').textContent = '₹' + Math.round(totalAmount).toLocaleString('en-IN');
+
+            // Update bar chart
+            const principalPercentage = (principal / totalAmount) * 100;
+            const interestPercentage = (totalInterest / totalAmount) * 100;
+            document.getElementById('principalBar').style.width = principalPercentage + '%';
+            document.getElementById('interestBar').style.width = interestPercentage + '%';
+        }
+
+        // Calculate on page load
+        window.onload = calculateEMI;
+    </script>
+</body>
+</html>

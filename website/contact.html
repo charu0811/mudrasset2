@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Mundra Asset | Get in Touch</title>
+    <meta name="description" content="Contact Mundra Asset for expert financial and tax planning services. Reach us by phone, email, or visit our office in Mumbai.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --color-primary-gold: #C9A962;
+            --color-secondary-gold: #E8D4A0;
+            --color-bg-dark: #0F1419;
+            --color-bg-darker: #080A0F;
+            --color-bg-card: #1A1F2E;
+            --color-bg-card-hover: #222938;
+            --color-text-primary: #FFFFFF;
+            --color-text-secondary: #B8BFCC;
+            --color-text-muted: #8B92A3;
+            --gradient-primary: linear-gradient(135deg, #C9A962 0%, #E8D4A0 100%);
+            --font-heading: 'Outfit', -apple-system, system-ui, sans-serif;
+            --font-body: 'Inter', -apple-system, system-ui, sans-serif;
+            --spacing-sm: 16px;
+            --spacing-md: 24px;
+            --spacing-lg: 48px;
+            --spacing-xl: 64px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --transition-base: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--color-text-primary);
+            background-color: var(--color-bg-dark);
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        h1 {
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 800;
+        }
+        
+        h2 {
+            font-size: clamp(28px, 4vw, 48px);
+        }
+        
+        h3 {
+            font-size: clamp(20px, 3vw, 32px);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+        
+        .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(15, 20, 25, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(201, 169, 98, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-md);
+        }
+        
+        .logo img {
+            height: 50px;
+        }
+        
+        .nav {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-lg);
+        }
+        
+        .nav a {
+            color: var(--color-text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: var(--transition-base);
+        }
+        
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Dropdown Menu Styles */
+        .dropdown {position: relative;}
+        .dropdown-menu {
+            position: absolute; top: 100%; left: 0; min-width: 250px;
+            background: var(--color-bg-card); border: 1px solid rgba(201, 169, 98, 0.2);
+            border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            opacity: 0; visibility: hidden; transform: translateY(-10px);
+            transition: all 0.3s ease; padding: 8px; margin-top: 8px; z-index: 1000;
+        }
+        .dropdown:hover .dropdown-menu {opacity: 1; visibility: visible; transform: translateY(0);}
+        .dropdown-menu a {
+            display: block; padding: 10px 16px; color: var(--color-text-secondary);
+            border-radius: 8px; font-size: 14px; transition: all 0.2s;
+        }
+        .dropdown-menu a::after {display: none !important;}
+        .dropdown-menu a:hover {background: var(--color-bg-card-hover); color: var(--color-text-primary);}
+        .dropdown > a::after {
+            content: '\f107' !important; font-family: 'Font Awesome 6 Free' !important;
+            font-weight: 900; margin-left: 6px; font-size: 12px;
+            position: static !important; width: auto !important; height: auto !important;
+            background: none !important;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, rgba(8, 10, 15, 0.92) 0%, rgba(26, 31, 58, 0.90) 100%),
+                        url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920&q=80') center/cover;
+            padding: 120px 0 80px;
+            text-align: center;
+            border-bottom: 1px solid rgba(201, 169, 98, 0.2);
+        }
+        
+        .section-label {
+            display: inline-block;
+            background: var(--gradient-primary);
+            color: var(--color-bg-darker);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .section {
+            padding: var(--spacing-xl) 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+        }
+
+        .contact-card {
+            background: var(--color-bg-card);
+            border: 1px solid rgba(201, 169, 98, 0.15);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-md);
+            color: var(--color-bg-darker);
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--color-bg-darker);
+            border: 1px solid rgba(201, 169, 98, 0.2);
+            border-radius: var(--radius-md);
+            color: var(--color-text-primary);
+            font-family: var(--font-body);
+            font-size: 16px;
+            transition: var(--transition-base);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-primary-gold);
+            box-shadow: 0 0 0 3px rgba(201, 169, 98, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background: var(--gradient-primary);
+            color: var(--color-bg-darker);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition-base);
+            font-family: var(--font-heading);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(201, 169, 98, 0.4);
+        }
+
+        .footer {
+            background: var(--color-bg-darker);
+            border-top: 1px solid rgba(201, 169, 98, 0.2);
+            padding: var(--spacing-xl) 0 var(--spacing-md);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer h4 {
+            color: var(--color-primary-gold);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-links a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/images/2023/01/MUDRA-WHITE-768x700.png" alt="Mundra Asset">
+                </a>
+            </div>
+            <nav>
+                <ul class="nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="pages/services/portfolio-management.html">Services</a>
+                        <div class="dropdown-menu">
+                            <a href="pages/services/portfolio-management.html"><i class="fas fa-chart-line" style="margin-right:8px;color:#C9A962;"></i>Portfolio Management</a>
+                            <a href="pages/services/mutual-funds.html"><i class="fas fa-landmark" style="margin-right:8px;color:#C9A962;"></i>Mutual Funds</a>
+                            <a href="pages/services/financial-planning.html"><i class="fas fa-piggy-bank" style="margin-right:8px;color:#C9A962;"></i>Financial Planning</a>
+                            <a href="pages/services/insurance-planning.html"><i class="fas fa-umbrella" style="margin-right:8px;color:#C9A962;"></i>Insurance Planning</a>
+                            <a href="pages/services/tax-planning.html"><i class="fas fa-calculator" style="margin-right:8px;color:#C9A962;"></i>Tax Planning</a>
+                            <a href="pages/services/retirement-planning.html"><i class="fas fa-chart-pie" style="margin-right:8px;color:#C9A962;"></i>Retirement Planning</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="pages/calculators/sip-calculator.html">Calculators</a>
+                        <div class="dropdown-menu">
+                            <a href="pages/calculators/sip-calculator.html"><i class="fas fa-chart-line" style="margin-right:8px;color:#C9A962;"></i>SIP Calculator</a>
+                            <a href="pages/calculators/retirement-calculator.html"><i class="fas fa-chart-pie" style="margin-right:8px;color:#C9A962;"></i>Retirement Calculator</a>
+                            <a href="pages/calculators/lumpsum-calculator.html"><i class="fas fa-money-bill-wave" style="margin-right:8px;color:#C9A962;"></i>Lumpsum Calculator</a>
+                            <a href="pages/calculators/emi-calculator.html"><i class="fas fa-calculator" style="margin-right:8px;color:#C9A962;"></i>EMI Calculator</a>
+                        </div>
+                    </li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <span class="section-label">Get In Touch</span>
+            <h1>Contact <span class="gradient-text">Us</span></h1>
+            <p style="font-size: 1.2em; max-width: 700px; margin: 0 auto; color: var(--color-text-secondary);">
+                Let's discuss how we can help you achieve your financial goals
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-card">
+                    <h2>Send Us a <span class="gradient-text">Message</span></h2>
+                    <p style="color: var(--color-text-secondary); margin-bottom: var(--spacing-lg);">
+                        Fill out the form below and we'll get back to you as soon as possible.
+                    </p>
+
+                    <form action="https://forms.gle/AFhRDtPHNzavspmw6" method="get" target="_blank">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="John Doe">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="john@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service">Service Interested In</label>
+                            <select id="service" name="service">
+                                <option value="">Select a service</option>
+                                <option value="financial-planning">Financial Planning</option>
+                                <option value="mutual-funds">Mutual Funds</option>
+                                <option value="tax-planning">Tax Planning</option>
+                                <option value="life-insurance">Life Insurance</option>
+                                <option value="health-insurance">Health Insurance</option>
+                                <option value="portfolio-management">Portfolio Management</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" required placeholder="Tell us about your financial goals..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            Send Message <i class="fas fa-paper-plane" style="margin-left: 8px;"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div>
+                    <div class="contact-card" style="margin-bottom: var(--spacing-md);">
+                        <h2>Contact <span class="gradient-text">Information</span></h2>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin-bottom: 8px;">Call Us</h3>
+                                <p style="color: var(--color-text-secondary); margin: 0;">
+                                    <a href="tel:+919987466750" style="color: var(--color-primary-gold); text-decoration: none;">
+                                        +91 99874 66750
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin-bottom: 8px;">Email Us</h3>
+                                <p style="color: var(--color-text-secondary); margin: 0;">
+                                    <a href="mailto:contact@mundraasset.com" style="color: var(--color-primary-gold); text-decoration: none;">
+                                        contact@mundraasset.com
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin-bottom: 8px;">WhatsApp</h3>
+                                <p style="color: var(--color-text-secondary); margin: 0;">
+                                    <a href="https://web.whatsapp.com/send?phone=919987466750" target="_blank" style="color: var(--color-primary-gold); text-decoration: none;">
+                                        Chat on WhatsApp
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item" style="margin-bottom: 0;">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin-bottom: 8px;">Office Address</h3>
+                                <p style="color: var(--color-text-secondary); margin: 0;">
+                                    SI Investment 403, Rotunda Tower,<br>
+                                    BSE BLDG, Dalal Street, Fort,<br>
+                                    Mumbai - 400001, India
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <h3>Office Hours</h3>
+                        <p style="color: var(--color-text-secondary); margin: 0;">
+                            Monday - Friday: 9:00 AM - 6:00 PM<br>
+                            Saturday: 9:00 AM - 2:00 PM<br>
+                            Sunday: Closed
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Mundra Asset</h4>
+                    <p style="color: var(--color-text-secondary);">Creating Assets for Your Future</p>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="pages/legal/privacy-policy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#services">Financial Planning</a></li>
+                        <li><a href="pages/services/mutual-funds.html">Mutual Funds</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li>+91 99874 66750</li>
+                        <li>contact@mundraasset.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: var(--spacing-md); border-top: 1px solid rgba(201, 169, 98, 0.15);">
+                <p style="color: var(--color-text-muted);">&copy; 2024 Mundra Asset. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
